@@ -13,11 +13,11 @@
       <div class="brand-group">
         <a href="#" class="brand-logo" aria-label="FindBack Home">
           <span class="brand-icon" aria-hidden="true">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="11" cy="11" r="7"></circle>
-              <path d="m21 21-4.35-4.35"></path>
-              <path d="M11 8v6"></path>
-              <path d="M8 11h6"></path>
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+              <circle cx="10.5" cy="10.5" r="7.5" fill="#ffffff" fill-opacity="0.22" stroke="#ffffff" stroke-width="2.4"></circle>
+              <path d="M10.5 6.5a3.5 3.5 0 0 0-3.5 3.5c0 2.6 3.5 5.5 3.5 5.5s3.5-2.9 3.5-5.5a3.5 3.5 0 0 0-3.5-3.5z" fill="#facc15"></path>
+              <circle cx="10.5" cy="10" r="1.3" fill="#050608"></circle>
+              <path d="m16.2 16.2 4.6 4.6" stroke="#ffffff" stroke-width="3" stroke-linecap="round"></path>
             </svg>
           </span>
           <span class="brand-text">
@@ -49,16 +49,19 @@
       <!-- Header Actions -->
       <div class="header-actions">
         <button type="button" class="btn btn-primary" id="btn-open-post">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <line x1="12" y1="5" x2="12" y2="19"></line>
-            <line x1="5" y1="12" x2="19" y2="12"></line>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" fill="#ffffff"></circle>
+            <path d="M12 7.5v9M7.5 12h9" stroke="#1d4ed8" stroke-width="2.6" stroke-linecap="round"></path>
           </svg>
           <span>Report Lost / Found Item</span>
         </button>
 
         <button type="button" class="btn btn-secondary btn-claims" id="btn-open-claims">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H8l-5 4V6a2 2 0 0 1 2-2z" fill="#2563eb"></path>
+            <circle cx="8.5" cy="11" r="1.4" fill="#ffffff"></circle>
+            <circle cx="12" cy="11" r="1.4" fill="#ffffff"></circle>
+            <circle cx="15.5" cy="11" r="1.4" fill="#ffffff"></circle>
           </svg>
           <span>My Claims &amp; Messages</span>
           <span class="badge-count hidden" id="claims-badge">0</span>
@@ -66,25 +69,19 @@
 
         <button type="button" class="btn btn-theme" id="btn-toggle-theme" aria-label="Switch to light mode" title="Toggle light/dark mode">
           <span class="theme-icon" id="theme-icon" aria-hidden="true">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="5"></circle>
-              <line x1="12" y1="1" x2="12" y2="3"></line>
-              <line x1="12" y1="21" x2="12" y2="23"></line>
-              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-              <line x1="1" y1="12" x2="3" y2="12"></line>
-              <line x1="21" y1="12" x2="23" y2="12"></line>
-              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="12" r="5" fill="#facc15"></circle>
+              <path d="M12 1.5v2.5M12 20v2.5M4.5 4.5l1.8 1.8M17.7 17.7l1.8 1.8M1.5 12H4M20 12h2.5M4.5 19.5l1.8-1.8M17.7 6.3l1.8-1.8" stroke="#facc15" stroke-width="2.4" stroke-linecap="round"></path>
             </svg>
           </span>
           <span id="theme-label">Light</span>
         </button>
 
         <button type="button" class="btn btn-ghost" id="btn-reset-demo" title="Restore the 6 pre-loaded sample items">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <polyline points="1 4 1 10 7 10"></polyline>
-            <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 12a8 8 0 0 1 13.66-5.66L20 8.67M20 12a8 8 0 0 1-13.66 5.66L4 15.33" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+            <polygon points="21 3 21 9.5 14.5 9.5" fill="currentColor"></polygon>
+            <polygon points="3 21 3 14.5 9.5 14.5" fill="currentColor"></polygon>
           </svg>
           <span>Reset Demo Data</span>
         </button>
@@ -109,9 +106,9 @@
         </div>
 
         <button type="button" class="archive-toggle-btn" id="btn-archive-toggle" aria-pressed="false">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
-            <polyline points="22 4 12 14.01 9 11.01"></polyline>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" fill="#22c55e"></circle>
+            <path d="m8 12.5 2.7 2.7 5.5-5.8" stroke="#052e16" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path>
           </svg>
           <span>Returned Archive</span>
           <span class="tab-count" id="count-returned">0</span>
@@ -120,9 +117,9 @@
 
       <div class="search-filter-row">
         <div class="search-box">
-          <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="11" cy="11" r="8"></circle>
-            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          <svg class="search-icon" width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="10.5" cy="10.5" r="7" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="2.5"></circle>
+            <path d="m16 16 5 5" stroke="currentColor" stroke-width="3" stroke-linecap="round"></path>
           </svg>
           <input
             type="search"
@@ -154,9 +151,10 @@
     <div class="board-status-bar">
       <p class="board-status-text" id="board-status-text">Showing active items</p>
       <p class="privacy-pill" title="FindBack never displays phone numbers or emails publicly">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M7.5 11V7.5a4.5 4.5 0 0 1 9 0V11" stroke="#22c55e" stroke-width="2.4" stroke-linecap="round"></path>
+          <rect x="4" y="10" width="16" height="11" rx="2.5" fill="#22c55e"></rect>
+          <circle cx="12" cy="15.5" r="1.6" fill="#052e16"></circle>
         </svg>
         <span>Login-free &amp; Privacy-first: no phone numbers or emails shared</span>
       </p>
@@ -168,9 +166,10 @@
     <!-- Empty State -->
     <section class="empty-state hidden" id="empty-state">
       <div class="empty-icon" aria-hidden="true">
-        <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="11" cy="11" r="8"></circle>
-          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        <svg width="42" height="42" viewBox="0 0 24 24" fill="none">
+          <circle cx="10.5" cy="10.5" r="7.5" fill="#2563eb" fill-opacity="0.25" stroke="#3b82f6" stroke-width="2.4"></circle>
+          <path d="m16.2 16.2 4.8 4.8" stroke="#3b82f6" stroke-width="3" stroke-linecap="round"></path>
+          <path d="M8 10.5h5" stroke="#facc15" stroke-width="2.4" stroke-linecap="round"></path>
         </svg>
       </div>
       <h3 id="empty-title">No matching items found</h3>
@@ -183,8 +182,8 @@
       <div class="matches-banner-header">
         <div class="matches-banner-title">
           <span class="spark-icon" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <polygon points="13 2 3 14 11.5 14 10.5 22 21 10 12.5 10 13 2" fill="#facc15" stroke="#ffffff" stroke-width="1.2" stroke-linejoin="round"></polygon>
             </svg>
           </span>
           <div>
@@ -259,10 +258,10 @@
             <div class="photo-upload-area" id="photo-upload-area">
               <input type="file" id="item-photo" accept="image/*" class="file-input-hidden" />
               <div class="photo-upload-prompt" id="photo-upload-prompt">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
-                  <circle cx="8.5" cy="8.5" r="1.5"></circle>
-                  <polyline points="21 15 16 10 5 21"></polyline>
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <rect x="2" y="3" width="20" height="18" rx="3" fill="#2563eb"></rect>
+                  <circle cx="8" cy="9" r="2.2" fill="#facc15"></circle>
+                  <path d="m4 19 5.5-6.5 4 4.5 3-3.5L20 19H4z" fill="#22c55e"></path>
                 </svg>
                 <span>Click to upload an image, or leave blank for a category icon</span>
               </div>

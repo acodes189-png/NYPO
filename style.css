@@ -1053,8 +1053,8 @@ button {
 }
 
 .fallback-icon-circle {
-  width: 66px;
-  height: 66px;
+  width: 72px;
+  height: 72px;
   border-radius: 18px;
   background: var(--bg-surface);
   border: 1.5px solid var(--border-strong);

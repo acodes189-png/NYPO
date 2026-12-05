@@ -401,17 +401,50 @@
   function getCategoryIconSvg(category) {
     switch (category) {
       case 'Bottles & Lunchboxes':
-        return `<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6v3l2 3v10a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V9l2-3V3z"></path><path d="M9 6h6"></path></svg>`;
+        return `<svg width="36" height="36" viewBox="0 0 24 24" fill="none">
+          <rect x="9.5" y="2" width="5" height="3" rx="1" fill="#050608" stroke="#93c5fd" stroke-width="1.2"></rect>
+          <path d="M8.5 6.5a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2l1.2 2.2v11a2.3 2.3 0 0 1-2.3 2.3H9.6a2.3 2.3 0 0 1-2.3-2.3v-11l1.2-2.2z" fill="#2563eb"></path>
+          <rect x="7.3" y="11" width="9.4" height="5" fill="#facc15"></rect>
+          <path d="M9.5 8.2h5" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round"></path>
+        </svg>`;
       case 'ID Cards & Wallets':
-        return `<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"></rect><circle cx="8" cy="12" r="2"></circle><path d="M14 10h4"></path><path d="M14 14h4"></path></svg>`;
+        return `<svg width="36" height="36" viewBox="0 0 24 24" fill="none">
+          <rect x="2" y="4.5" width="20" height="15" rx="2.5" fill="#1d4ed8"></rect>
+          <rect x="4" y="7" width="16" height="2.2" rx="1" fill="#facc15"></rect>
+          <circle cx="7.8" cy="14" r="2.2" fill="#22c55e"></circle>
+          <path d="M12.2 12.6h6.5M12.2 15.6h4.5" stroke="#ffffff" stroke-width="2" stroke-linecap="round"></path>
+        </svg>`;
       case 'Electronics & Calculators':
-        return `<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"></rect><rect x="7" y="5" width="10" height="4" rx="1"></rect><path d="M8 13h.01M12 13h.01M16 13h.01M8 17h.01M12 17h.01M16 17h.01"></path></svg>`;
+        return `<svg width="36" height="36" viewBox="0 0 24 24" fill="none">
+          <rect x="4" y="2" width="16" height="20" rx="2.5" fill="#1d4ed8"></rect>
+          <rect x="6.5" y="4.5" width="11" height="4.5" rx="1" fill="#22c55e"></rect>
+          <rect x="6.5" y="11.2" width="3" height="2.6" rx="0.7" fill="#ffffff"></rect>
+          <rect x="10.5" y="11.2" width="3" height="2.6" rx="0.7" fill="#ffffff"></rect>
+          <rect x="14.5" y="11.2" width="3" height="2.6" rx="0.7" fill="#facc15"></rect>
+          <rect x="6.5" y="15.4" width="3" height="2.6" rx="0.7" fill="#ffffff"></rect>
+          <rect x="10.5" y="15.4" width="3" height="2.6" rx="0.7" fill="#ffffff"></rect>
+          <rect x="14.5" y="15.4" width="3" height="2.6" rx="0.7" fill="#ef4444"></rect>
+        </svg>`;
       case 'Keys':
-        return `<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="4.5"></circle><path d="m21 2-9.6 9.6"></path><path d="m15.5 7.5 3 3L22 7l-3-3"></path></svg>`;
+        return `<svg width="36" height="36" viewBox="0 0 24 24" fill="none">
+          <path d="M10 10.5 19.5 2l2.5 2.5-1.6 1.6-2-2-1.4 1.4 2 2-1.8 1.8-4.2 4.2" stroke="#facc15" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+          <circle cx="8" cy="16" r="5" fill="#facc15"></circle>
+          <circle cx="7" cy="17" r="1.7" fill="#050608"></circle>
+          <path d="M3.5 12.5 2 8l4.5-1.5" stroke="#ef4444" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>`;
       case 'Books & Stationery':
-        return `<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>`;
+        return `<svg width="36" height="36" viewBox="0 0 24 24" fill="none">
+          <rect x="4" y="2.5" width="16" height="19" rx="2.2" fill="#16a34a"></rect>
+          <path d="M4 17.5h16v2.2a1.8 1.8 0 0 1-1.8 1.8H5.8A1.8 1.8 0 0 1 4 19.7v-2.2z" fill="#ffffff"></path>
+          <path d="M14.5 2.5h3v7.5l-1.5-1.3-1.5 1.3V2.5z" fill="#facc15"></path>
+          <path d="M7.5 7.5h5M7.5 11h7" stroke="#ffffff" stroke-width="2" stroke-linecap="round"></path>
+        </svg>`;
       default:
-        return `<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>`;
+        return `<svg width="36" height="36" viewBox="0 0 24 24" fill="none">
+          <polygon points="12 2 21 7 12 12 3 7 12 2" fill="#facc15"></polygon>
+          <polygon points="3 7 12 12 12 22 3 17 3 7" fill="#2563eb"></polygon>
+          <polygon points="21 7 12 12 12 22 21 17 21 7" fill="#16a34a"></polygon>
+        </svg>`;
     }
   }
 
@@ -788,7 +821,7 @@
         const matchRowHtml = match
           ? `<div class="card-match-row">
               <span class="card-match-label">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><polygon points="13 2 3 14 11.5 14 10.5 22 21 10 12.5 10 13 2" fill="#facc15"></polygon></svg>
                 Possible Match Found!
               </span>
               <button
@@ -816,7 +849,7 @@
 
         const footerHtml = isReturned
           ? `<div class="reunited-footer-note">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#22c55e"></circle><path d="m8 12.5 2.7 2.7 5.5-5.8" stroke="#052e16" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
               <span>Returned ${escapeHtml(formatWhen(item.returnedAt))}</span>
             </div>
             ${
@@ -857,11 +890,11 @@
 
             <div class="card-meta-list">
               <div class="card-meta-item">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7z" fill="#ef4444"></path><circle cx="12" cy="9" r="2.6" fill="#ffffff"></circle></svg>
                 <span>${escapeHtml(item.location)}</span>
               </div>
               <div class="card-meta-item">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#3b82f6"></circle><path d="M12 7v5.2l3.4 2" stroke="#ffffff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"></path></svg>
                 <span>${escapeHtml(formatWhen(item.when))}</span>
               </div>
             </div>
@@ -1412,8 +1445,8 @@
       dom.btnToggleTheme.setAttribute('aria-label', isLight ? 'Switch to dark mode' : 'Switch to light mode');
       dom.btnToggleTheme.setAttribute('aria-pressed', String(isLight));
       dom.themeIcon.innerHTML = isLight
-        ? `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>`
-        : `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>`;
+        ? `<svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z" fill="#facc15"></path><circle cx="17.5" cy="6.5" r="1.5" fill="#facc15"></circle></svg>`
+        : `<svg width="17" height="17" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="5" fill="#facc15"></circle><path d="M12 1.5v2.5M12 20v2.5M4.5 4.5l1.8 1.8M17.7 17.7l1.8 1.8M1.5 12H4M20 12h2.5M4.5 19.5l1.8-1.8M17.7 6.3l1.8-1.8" stroke="#facc15" stroke-width="2.4" stroke-linecap="round"></path></svg>`;
     }
   }
 
