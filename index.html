@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FindBack — Community Lost &amp; Found Board</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- App Header -->
+  <header class="app-header">
+    <div class="container header-inner">
+      <div class="brand-group">
+        <a href="#" class="brand-logo" aria-label="FindBack Home">
+          <span class="brand-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="7"></circle>
+              <path d="m21 21-4.35-4.35"></path>
+              <path d="M11 8v6"></path>
+              <path d="M8 11h6"></path>
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-name">FindBack</span>
+            <span class="brand-tagline">School &amp; Colony Lost &amp; Found</span>
+          </span>
+        </a>
+      </div>
+
+      <!-- Quick Stats -->
+      <div class="header-stats" aria-label="Board statistics">
+        <div class="stat-pill stat-lost">
+          <span class="stat-dot" aria-hidden="true"></span>
+          <span class="stat-value" id="stat-lost">0</span>
+          <span class="stat-label">Active Lost</span>
+        </div>
+        <div class="stat-pill stat-found">
+          <span class="stat-dot" aria-hidden="true"></span>
+          <span class="stat-value" id="stat-found">0</span>
+          <span class="stat-label">Active Found</span>
+        </div>
+        <div class="stat-pill stat-returned">
+          <span class="stat-dot" aria-hidden="true"></span>
+          <span class="stat-value" id="stat-returned">0</span>
+          <span class="stat-label">Items Returned</span>
+        </div>
+      </div>
+
+      <!-- Header Actions -->
+      <div class="header-actions">
+        <button type="button" class="btn btn-primary" id="btn-open-post">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+          <span>Report Lost / Found Item</span>
+        </button>
+
+        <button type="button" class="btn btn-secondary btn-claims" id="btn-open-claims">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+          </svg>
+          <span>My Claims &amp; Messages</span>
+          <span class="badge-count hidden" id="claims-badge">0</span>
+        </button>
+
+        <button type="button" class="btn btn-ghost" id="btn-reset-demo" title="Restore the 6 pre-loaded sample items">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="1 4 1 10 7 10"></polyline>
+            <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+          </svg>
+          <span>Reset Demo Data</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- Auto-Suggest Matches Banner -->
+    <section class="matches-banner hidden" id="matches-banner" aria-label="Smart auto-suggested matches">
+      <div class="matches-banner-header">
+        <div class="matches-banner-title">
+          <span class="spark-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+            </svg>
+          </span>
+          <div>
+            <h2>Smart Auto-Suggest Matches (<span id="matches-count">0</span>)</h2>
+            <p class="matches-subtitle">Potential Lost &amp; Found pairs detected by item keywords, category, and location.</p>
+          </div>
+        </div>
+        <button type="button" class="btn btn-sm btn-ghost" id="btn-toggle-matches" aria-expanded="true">
+          Hide
+        </button>
+      </div>
+      <div class="matches-list" id="matches-list"></div>
+    </section>
+
+    <!-- Controls: Filter Tabs, Category Filter, Search -->
+    <section class="controls-bar" aria-label="Filter and search items">
+      <div class="filter-tabs-row">
+        <div class="filter-tabs" role="tablist" aria-label="Item status filter">
+          <button type="button" class="tab-btn active" data-tab="all" role="tab" aria-selected="true">
+            All Active <span class="tab-count" id="count-all">0</span>
+          </button>
+          <button type="button" class="tab-btn tab-lost" data-tab="lost" role="tab" aria-selected="false">
+            Lost Only <span class="tab-count" id="count-lost">0</span>
+          </button>
+          <button type="button" class="tab-btn tab-found" data-tab="found" role="tab" aria-selected="false">
+            Found Only <span class="tab-count" id="count-found">0</span>
+          </button>
+        </div>
+
+        <button type="button" class="archive-toggle-btn" id="btn-archive-toggle" aria-pressed="false">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+            <polyline points="22 4 12 14.01 9 11.01"></polyline>
+          </svg>
+          <span>Returned Archive</span>
+          <span class="tab-count" id="count-returned">0</span>
+        </button>
+      </div>
+
+      <div class="search-filter-row">
+        <div class="search-box">
+          <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input
+            type="search"
+            id="search-input"
+            placeholder="Search by item name, location, or description..."
+            aria-label="Search lost and found items"
+          />
+          <button type="button" class="search-clear hidden" id="btn-clear-search" aria-label="Clear search">
+            &times;
+          </button>
+        </div>
+
+        <div class="category-select-wrap">
+          <label for="filter-category" class="sr-only">Filter by category</label>
+          <select id="filter-category" aria-label="Filter by category">
+            <option value="all">All Categories</option>
+            <option value="Bottles &amp; Lunchboxes">Bottles &amp; Lunchboxes</option>
+            <option value="ID Cards &amp; Wallets">ID Cards &amp; Wallets</option>
+            <option value="Electronics &amp; Calculators">Electronics &amp; Calculators</option>
+            <option value="Keys">Keys</option>
+            <option value="Books &amp; Stationery">Books &amp; Stationery</option>
+            <option value="Accessories &amp; Other">Accessories &amp; Other</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <!-- Board Status Info Bar -->
+    <div class="board-status-bar">
+      <p class="board-status-text" id="board-status-text">Showing active items</p>
+      <p class="privacy-pill" title="FindBack never displays phone numbers or emails publicly">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+        </svg>
+        <span>Login-free &amp; Privacy-first: no phone numbers or emails shared</span>
+      </p>
+    </div>
+
+    <!-- Items Grid -->
+    <section class="items-grid" id="items-grid" aria-live="polite"></section>
+
+    <!-- Empty State -->
+    <section class="empty-state hidden" id="empty-state">
+      <div class="empty-icon" aria-hidden="true">
+        <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+      </div>
+      <h3 id="empty-title">No matching items found</h3>
+      <p id="empty-desc">Try clearing your search or switching filters, or report a new Lost / Found item.</p>
+      <button type="button" class="btn btn-secondary" id="btn-empty-reset">Clear Filters</button>
+    </section>
+  </main>
+
+  <!-- Modal 1: Post Lost or Found Item -->
+  <div class="modal-backdrop hidden" id="modal-post" role="dialog" aria-modal="true" aria-labelledby="modal-post-title">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-header">
+        <h2 id="modal-post-title">Report a Lost or Found Item</h2>
+        <button type="button" class="modal-close" data-close-modal="modal-post" aria-label="Close modal">&times;</button>
+      </div>
+
+      <!-- Form View -->
+      <form id="post-item-form" class="modal-body" novalidate>
+        <div class="type-toggle-group" role="radiogroup" aria-label="Item report type">
+          <button type="button" class="type-toggle-btn active-lost" id="toggle-lost" data-type="lost" aria-pressed="true">
+            <span class="pill-badge pill-lost">LOST</span>
+            <span>I Lost Something</span>
+          </button>
+          <button type="button" class="type-toggle-btn" id="toggle-found" data-type="found" aria-pressed="false">
+            <span class="pill-badge pill-found">FOUND</span>
+            <span>I Found Something</span>
+          </button>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-field form-full">
+            <label for="item-name">Item Name <span class="required">*</span></label>
+            <input type="text" id="item-name" maxlength="80" placeholder="e.g., Blue Milton Steel Water Bottle" required />
+          </div>
+
+          <div class="form-field">
+            <label for="item-category">Category <span class="required">*</span></label>
+            <select id="item-category" required>
+              <option value="Bottles &amp; Lunchboxes">Bottles &amp; Lunchboxes</option>
+              <option value="ID Cards &amp; Wallets">ID Cards &amp; Wallets</option>
+              <option value="Electronics &amp; Calculators">Electronics &amp; Calculators</option>
+              <option value="Keys">Keys</option>
+              <option value="Books &amp; Stationery">Books &amp; Stationery</option>
+              <option value="Accessories &amp; Other">Accessories &amp; Other</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="item-when">When Lost / Found <span class="required">*</span></label>
+            <input type="datetime-local" id="item-when" required />
+          </div>
+
+          <div class="form-field form-full">
+            <label for="item-location">Where Lost / Found <span class="required">*</span></label>
+            <input type="text" id="item-location" maxlength="90" placeholder="e.g., School Library 2nd Floor or Block C Park Gate" required />
+          </div>
+
+          <div class="form-field form-full">
+            <label for="item-description">Short Description <span class="required">*</span></label>
+            <textarea id="item-description" rows="3" maxlength="280" placeholder="Color, brand, stickers, or key details (tip: keep one unique detail private if you want claimants to verify it!)" required></textarea>
+          </div>
+
+          <div class="form-field form-full">
+            <label for="item-photo">Photo Upload <span class="optional">(Optional — auto-compressed thumbnail)</span></label>
+            <div class="photo-upload-area" id="photo-upload-area">
+              <input type="file" id="item-photo" accept="image/*" class="file-input-hidden" />
+              <div class="photo-upload-prompt" id="photo-upload-prompt">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                  <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                  <polyline points="21 15 16 10 5 21"></polyline>
+                </svg>
+                <span>Click to upload an image, or leave blank for a category icon</span>
+              </div>
+              <div class="photo-preview-wrap hidden" id="photo-preview-wrap">
+                <img id="photo-preview-img" src="" alt="Uploaded item preview" />
+                <button type="button" class="btn btn-sm btn-danger-soft" id="btn-remove-photo">Remove Photo</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <p class="form-error hidden" id="post-form-error"></p>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-close-modal="modal-post">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="btn-submit-post">Post to Board</button>
+        </div>
+      </form>
+
+      <!-- Success PIN View -->
+      <div id="post-success-view" class="modal-body hidden">
+        <div class="pin-success-card">
+          <div class="pin-success-icon" aria-hidden="true">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+          </div>
+          <h3>Your listing is now live!</h3>
+          <p class="pin-subtitle">Save this <strong>4-Digit Poster Secret PIN</strong>. Your browser is also remembered automatically, and this PIN lets you manage or mark the item as returned from any device.</p>
+
+          <div class="pin-display-box">
+            <span class="pin-digits" id="generated-pin-display">0000</span>
+            <button type="button" class="btn btn-sm btn-secondary" id="btn-copy-pin">Copy PIN</button>
+          </div>
+
+          <p class="pin-note">We never share emails or phone numbers. Anyone replying will contact you through your private in-app thread in <strong>My Claims &amp; Messages</strong>.</p>
+
+          <button type="button" class="btn btn-primary" id="btn-done-post">Back to Board</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 2: Compare Match Side-by-Side -->
+  <div class="modal-backdrop hidden" id="modal-compare" role="dialog" aria-modal="true" aria-labelledby="modal-compare-title">
+    <div class="modal-dialog modal-xl">
+      <div class="modal-header">
+        <div>
+          <h2 id="modal-compare-title">Compare Potential Match</h2>
+          <p class="modal-header-sub" id="compare-match-reasons"></p>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="modal-compare" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="compare-grid" id="compare-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 3: Private Claim & Message Thread -->
+  <div class="modal-backdrop hidden" id="modal-thread" role="dialog" aria-modal="true" aria-labelledby="modal-thread-title">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-header">
+        <div>
+          <h2 id="modal-thread-title">Private Claim &amp; Message Thread</h2>
+          <p class="modal-header-sub">In-app encrypted-style local thread — no phone numbers or emails exposed.</p>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="modal-thread" aria-label="Close modal">&times;</button>
+      </div>
+
+      <div class="modal-body thread-modal-body">
+        <!-- Item mini summary -->
+        <div class="thread-item-summary" id="thread-item-summary"></div>
+
+        <!-- Poster / Thread Switcher bar -->
+        <div class="thread-role-bar" id="thread-role-bar"></div>
+
+        <!-- Pinned verification badge -->
+        <div class="verification-pinned hidden" id="verification-pinned"></div>
+
+        <!-- Messages list -->
+        <div class="thread-messages" id="thread-messages" aria-live="polite"></div>
+
+        <!-- First-time claim verification prompt OR chat composer -->
+        <form id="thread-compose-form" class="thread-compose">
+          <div id="verification-input-wrap" class="verification-input-wrap hidden">
+            <label for="claim-verification-input">
+              Verification Detail <span class="required">*</span>
+              <span class="field-hint">(e.g., hidden sticker, keychain color, name written inside)</span>
+            </label>
+            <input
+              type="text"
+              id="claim-verification-input"
+              maxlength="160"
+              placeholder="Describe a unique detail only the owner/finder would know..."
+            />
+          </div>
+
+          <div class="chat-input-row">
+            <input
+              type="text"
+              id="thread-message-input"
+              maxlength="400"
+              placeholder="Write a message to coordinate pickup or verify..."
+              required
+            />
+            <button type="submit" class="btn btn-primary" id="btn-send-message">Send</button>
+          </div>
+          <p class="form-error hidden" id="thread-form-error"></p>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 4: Mark as Returned (Poster Verification) -->
+  <div class="modal-backdrop hidden" id="modal-return" role="dialog" aria-modal="true" aria-labelledby="modal-return-title">
+    <div class="modal-dialog modal-sm">
+      <div class="modal-header">
+        <h2 id="modal-return-title">Mark Item as Returned</h2>
+        <button type="button" class="modal-close" data-close-modal="modal-return" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body" id="return-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Drawer: My Claims & Messages -->
+  <div class="drawer-backdrop hidden" id="drawer-claims" role="dialog" aria-modal="true" aria-labelledby="drawer-claims-title">
+    <aside class="drawer-panel">
+      <div class="drawer-header">
+        <div>
+          <h2 id="drawer-claims-title">My Claims &amp; Messages</h2>
+          <p class="drawer-sub">Active verification threads for your posts &amp; claims</p>
+        </div>
+        <button type="button" class="modal-close" id="btn-close-claims" aria-label="Close drawer">&times;</button>
+      </div>
+      <div class="drawer-body" id="claims-drawer-list"></div>
+    </aside>
+  </div>
+
+  <!-- Toast Notifications -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
