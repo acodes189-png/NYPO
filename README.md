@@ -5,7 +5,7 @@ A static, login-free community Lost & Found web application built for schools an
 ## Project Structure
 
 - `index.html` — Semantic page structure, board layout, modals, and slide-over messages drawer.
-- `style.css` — High-contrast responsive styles (mobile `375px` to desktop), Lost (`#F59E0B`) / Found (`#10B981`) / Reunited (`#0D9488`) visual pills, and modal/drawer styling.
+- `style.css` — High-contrast dark-mode responsive styles (mobile `375px` to desktop) using a green, blue, red, yellow, and black palette (Lost `#FACC15`, Found `#22C55E`, Reunited `#15803D`, Smart Match & Brand `#2563EB`, Alerts/Reset `#DC2626`, Dark Surfaces `#050608`/`#0D1117`).
 - `script.js` — Client-side state, `localStorage` persistence, compressed photo thumbnails, smart auto-match scoring, private claim threads, and demo seed data.
 
 ## Getting Started
