@@ -173,7 +173,6 @@
     modalPoster: document.getElementById('modal-poster'),
     posterSheet: document.getElementById('poster-sheet'),
     btnPrintPoster: document.getElementById('btn-print-poster'),
-    btnCopyPosterLink: document.getElementById('btn-copy-poster-link'),
 
     // Claims Drawer
     drawerClaims: document.getElementById('drawer-claims'),
@@ -1802,7 +1801,6 @@
             <span><strong>Find</strong><strong style="color:#d97706;">Back</strong> Community Board</span>
           </div>
           <p class="poster-cta-headline">Scan the QR code to click <strong>"I Found This"</strong> and message privately.</p>
-          <p class="poster-cta-url">${escapeHtml(shareUrl)}</p>
           <p class="poster-privacy-note">Privacy-first: No phone number or email required — reply securely in-app.</p>
         </div>
       </div>
@@ -2173,19 +2171,9 @@
       });
     });
 
-    // Poster Print & Share buttons
+    // Poster Print button
     dom.btnPrintPoster.addEventListener('click', () => {
       window.print();
-    });
-
-    dom.btnCopyPosterLink.addEventListener('click', async () => {
-      const shareUrl = getShareableAppUrl();
-      try {
-        await navigator.clipboard.writeText(shareUrl);
-        showToast('App share link copied to clipboard.');
-      } catch {
-        showToast(`Share URL: ${shareUrl}`);
-      }
     });
 
     dom.drawerClaims.addEventListener('click', (e) => {
