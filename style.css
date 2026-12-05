@@ -625,7 +625,8 @@ button {
 }
 
 .matches-banner {
-  margin-bottom: 20px;
+  margin-top: 26px;
+  margin-bottom: 0;
   padding: 18px 20px;
   border-radius: var(--radius-lg);
   background: var(--matches-bg);

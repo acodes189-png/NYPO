@@ -93,27 +93,6 @@
   </header>
 
   <main class="container main-content">
-    <!-- Auto-Suggest Matches Banner -->
-    <section class="matches-banner hidden" id="matches-banner" aria-label="Smart auto-suggested matches">
-      <div class="matches-banner-header">
-        <div class="matches-banner-title">
-          <span class="spark-icon" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
-            </svg>
-          </span>
-          <div>
-            <h2>Smart Auto-Suggest Matches (<span id="matches-count">0</span>)</h2>
-            <p class="matches-subtitle">Potential Lost &amp; Found pairs detected by item keywords, category, and location.</p>
-          </div>
-        </div>
-        <button type="button" class="btn btn-sm btn-ghost" id="btn-toggle-matches" aria-expanded="true">
-          Hide
-        </button>
-      </div>
-      <div class="matches-list" id="matches-list"></div>
-    </section>
-
     <!-- Controls: Filter Tabs, Category Filter, Search -->
     <section class="controls-bar" aria-label="Filter and search items">
       <div class="filter-tabs-row">
@@ -197,6 +176,27 @@
       <h3 id="empty-title">No matching items found</h3>
       <p id="empty-desc">Try clearing your search or switching filters, or report a new Lost / Found item.</p>
       <button type="button" class="btn btn-secondary" id="btn-empty-reset">Clear Filters</button>
+    </section>
+
+    <!-- Auto-Suggest Matches Banner -->
+    <section class="matches-banner hidden" id="matches-banner" aria-label="Smart auto-suggested matches">
+      <div class="matches-banner-header">
+        <div class="matches-banner-title">
+          <span class="spark-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+            </svg>
+          </span>
+          <div>
+            <h2>Smart Auto-Suggest Matches (<span id="matches-count">0</span>)</h2>
+            <p class="matches-subtitle">Potential Lost &amp; Found pairs detected by item keywords, category, and location.</p>
+          </div>
+        </div>
+        <button type="button" class="btn btn-sm btn-ghost" id="btn-toggle-matches" aria-expanded="true">
+          Hide
+        </button>
+      </div>
+      <div class="matches-list" id="matches-list"></div>
     </section>
   </main>
 
