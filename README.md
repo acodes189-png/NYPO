@@ -19,11 +19,28 @@ No `npm install`, build step, or backend server is needed.
 
 ## System Architecture
 
-FindBack is architected as a **zero-backend, single-page client application** with unidirectional state rendering, deterministic browser-local persistence, and self-contained media/QR processing.
+FindBack is architected as a **zero-backend, single-page client application** with unidirectional state rendering, deterministic browser-local persistence, and self-contained media/QR processing. By design, all runtime assets reside directly in the root folder with no bundler or server directories.
+
+### Folder & File Layout
+
+```text
+NYPO/                        # Root workspace (flat static deployment; no nested build/server folders)
+├── index.html               # App shell, header, board controls, 5 modals, Claims drawer, brand SVGs
+├── style.css                # Dark/Light CSS tokens, responsive layouts (375px–desktop), @media print rules
+├── script.js                # State store, localStorage sync, auto-match, photo compressor, QR SVG, threads
+├── README.md                # Project documentation & system architecture
+└── .git/                    # Git version-control metadata
+```
 
 ```mermaid
 flowchart TD
-    UI["Presentation Layer (index.html + style.css)"]
+    subgraph RootFolder["Root Folder (NYPO/)"]
+        HTML["index.html (DOM Shell & Modals)"]
+        CSS["style.css (Dark/Light Tokens & Print CSS)"]
+        JS["script.js (App Logic & Engines)"]
+    end
+
+    UI["Presentation Layer (HTML + CSS)"]
     Events["Event Router & Modal/Drawer Controller (bindEvents)"]
     State["In-Memory State Store (state & dom refs)"]
     Render["Reactive DOM Renderer (renderAll)"]
@@ -42,6 +59,9 @@ flowchart TD
         ThemeDB["findback_theme_v1 (dark / light Preference)"]
     end
 
+    HTML --> UI
+    CSS --> UI
+    JS --> Events
     UI -->|User Actions| Events
     Events -->|Mutate State| State
     Events --> ImageProc
