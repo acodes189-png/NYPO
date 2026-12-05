@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>FindBack — Community Lost &amp; Found Board</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 4C18.7 4 8 14.7 8 28c0 16.5 24 32 24 32V4z' fill='%230fa971'/%3E%3Cpath d='M32 4v56s24-15.5 24-32C56 14.7 45.3 4 32 4z' fill='%230a6b5c'/%3E%3Ccircle cx='32' cy='27' r='13' fill='%23ffffff'/%3E%3Ccircle cx='32' cy='27' r='12' fill='none' stroke='%23f59e0b' stroke-width='4.5'/%3E%3Cpath d='M41.5 36.5 52 47' stroke='%23f59e0b' stroke-width='6.5' stroke-linecap='round'/%3E%3Cpath d='M25.5 24.5a7.5 7.5 0 0 1 6.5-4.5' fill='none' stroke='%230fa971' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M37 19l1.2 2.8L41 23l-2.8 1.2L37 27l-1.2-2.8L33 23l2.8-1.2z' fill='%23f59e0b'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -13,15 +14,18 @@
       <div class="brand-group">
         <a href="#" class="brand-logo" aria-label="FindBack Home">
           <span class="brand-icon" aria-hidden="true">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
-              <circle cx="10.5" cy="10.5" r="7.5" fill="#ffffff" fill-opacity="0.22" stroke="#ffffff" stroke-width="2.4"></circle>
-              <path d="M10.5 6.5a3.5 3.5 0 0 0-3.5 3.5c0 2.6 3.5 5.5 3.5 5.5s3.5-2.9 3.5-5.5a3.5 3.5 0 0 0-3.5-3.5z" fill="#facc15"></path>
-              <circle cx="10.5" cy="10" r="1.3" fill="#050608"></circle>
-              <path d="m16.2 16.2 4.6 4.6" stroke="#ffffff" stroke-width="3" stroke-linecap="round"></path>
+            <svg width="42" height="42" viewBox="0 0 64 64" fill="none">
+              <path d="M32 4C18.7 4 8 14.7 8 28c0 16.5 24 32 24 32V4z" fill="#0fa971"></path>
+              <path d="M32 4v56s24-15.5 24-32C56 14.7 45.3 4 32 4z" fill="#0a6b5c"></path>
+              <circle cx="32" cy="27" r="13.5" fill="#ffffff"></circle>
+              <circle cx="32" cy="27" r="12.2" stroke="#f59e0b" stroke-width="4.4"></circle>
+              <path d="M41.2 36.2 52.5 47.5" stroke="#f59e0b" stroke-width="6.4" stroke-linecap="round"></path>
+              <path d="M25.2 24.8a7.4 7.4 0 0 1 6.8-4.6" stroke="#0fa971" stroke-width="2.4" stroke-linecap="round"></path>
+              <path d="M37 18.8l1.2 2.7 2.7 1.2-2.7 1.2L37 26.6l-1.2-2.7-2.7-1.2 2.7-1.2z" fill="#f59e0b"></path>
             </svg>
           </span>
           <span class="brand-text">
-            <span class="brand-name">FindBack</span>
+            <span class="brand-name"><span class="brand-find">Find</span><span class="brand-back">Back</span></span>
             <span class="brand-tagline">School &amp; Colony Lost &amp; Found</span>
           </span>
         </a>
@@ -51,14 +55,14 @@
         <button type="button" class="btn btn-primary" id="btn-open-post">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <circle cx="12" cy="12" r="10" fill="#ffffff"></circle>
-            <path d="M12 7.5v9M7.5 12h9" stroke="#1d4ed8" stroke-width="2.6" stroke-linecap="round"></path>
+            <path d="M12 7.5v9M7.5 12h9" stroke="#0a6b5c" stroke-width="2.6" stroke-linecap="round"></path>
           </svg>
           <span>Report Lost / Found Item</span>
         </button>
 
         <button type="button" class="btn btn-secondary btn-claims" id="btn-open-claims">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H8l-5 4V6a2 2 0 0 1 2-2z" fill="#2563eb"></path>
+            <path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H8l-5 4V6a2 2 0 0 1 2-2z" fill="#0fa971"></path>
             <circle cx="8.5" cy="11" r="1.4" fill="#ffffff"></circle>
             <circle cx="12" cy="11" r="1.4" fill="#ffffff"></circle>
             <circle cx="15.5" cy="11" r="1.4" fill="#ffffff"></circle>
@@ -167,9 +171,9 @@
     <section class="empty-state hidden" id="empty-state">
       <div class="empty-icon" aria-hidden="true">
         <svg width="42" height="42" viewBox="0 0 24 24" fill="none">
-          <circle cx="10.5" cy="10.5" r="7.5" fill="#2563eb" fill-opacity="0.25" stroke="#3b82f6" stroke-width="2.4"></circle>
-          <path d="m16.2 16.2 4.8 4.8" stroke="#3b82f6" stroke-width="3" stroke-linecap="round"></path>
-          <path d="M8 10.5h5" stroke="#facc15" stroke-width="2.4" stroke-linecap="round"></path>
+          <circle cx="10.5" cy="10.5" r="7.5" fill="#0fa971" fill-opacity="0.22" stroke="#f59e0b" stroke-width="2.5"></circle>
+          <path d="m16.2 16.2 4.8 4.8" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"></path>
+          <path d="M8 10.5h5" stroke="#0fa971" stroke-width="2.4" stroke-linecap="round"></path>
         </svg>
       </div>
       <h3 id="empty-title">No matching items found</h3>
@@ -183,7 +187,8 @@
         <div class="matches-banner-title">
           <span class="spark-icon" aria-hidden="true">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-              <polygon points="13 2 3 14 11.5 14 10.5 22 21 10 12.5 10 13 2" fill="#facc15" stroke="#ffffff" stroke-width="1.2" stroke-linejoin="round"></polygon>
+              <path d="M12 2l2.4 6.2L20.5 10.5l-6.1 2.3L12 19l-2.4-6.2L3.5 10.5l6.1-2.3z" fill="#f59e0b"></path>
+              <circle cx="19" cy="5" r="1.6" fill="#10b981"></circle>
             </svg>
           </span>
           <div>
@@ -259,9 +264,9 @@
               <input type="file" id="item-photo" accept="image/*" class="file-input-hidden" />
               <div class="photo-upload-prompt" id="photo-upload-prompt">
                 <svg width="32" height="32" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                  <rect x="2" y="3" width="20" height="18" rx="3" fill="#2563eb"></rect>
-                  <circle cx="8" cy="9" r="2.2" fill="#facc15"></circle>
-                  <path d="m4 19 5.5-6.5 4 4.5 3-3.5L20 19H4z" fill="#22c55e"></path>
+                  <rect x="2" y="3" width="20" height="18" rx="3" fill="#0a6b5c"></rect>
+                  <circle cx="8" cy="9" r="2.2" fill="#f59e0b"></circle>
+                  <path d="m4 19 5.5-6.5 4 4.5 3-3.5L20 19H4z" fill="#10b981"></path>
                 </svg>
                 <span>Click to upload an image, or leave blank for a category icon</span>
               </div>
@@ -346,7 +351,7 @@
         <div class="thread-messages" id="thread-messages" aria-live="polite"></div>
 
         <!-- First-time claim verification prompt OR chat composer -->
-        <form id="thread-compose-form" class="thread-compose">
+        <form id="thread-compose-form" class="thread-compose" novalidate>
           <div id="verification-input-wrap" class="verification-input-wrap hidden">
             <label for="claim-verification-input">
               Verification Detail <span class="required">*</span>
@@ -384,6 +389,39 @@
         <button type="button" class="modal-close" data-close-modal="modal-return" aria-label="Close modal">&times;</button>
       </div>
       <div class="modal-body" id="return-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Modal 5: Printable Lost Item Poster -->
+  <div class="modal-backdrop hidden" id="modal-poster" role="dialog" aria-modal="true" aria-labelledby="modal-poster-title">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-header no-print">
+        <div>
+          <h2 id="modal-poster-title">Printable Lost Item Poster</h2>
+          <p class="modal-header-sub">Print this flyer for notice boards or copy the link to share</p>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="modal-poster" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body poster-modal-body">
+        <div class="poster-actions-bar no-print">
+          <button type="button" class="btn btn-primary" id="btn-print-poster">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M6 9V3h12v6" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"></path>
+              <rect x="3" y="8" width="18" height="9" rx="2" fill="#ffffff"></rect>
+              <rect x="6" y="13" width="12" height="8" rx="1" fill="#f59e0b"></rect>
+            </svg>
+            <span>Print Poster</span>
+          </button>
+          <button type="button" class="btn btn-secondary" id="btn-copy-poster-link">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="9" y="9" width="12" height="12" rx="2" fill="#0fa971"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"></path>
+            </svg>
+            <span>Copy Share Link</span>
+          </button>
+        </div>
+        <div class="poster-sheet" id="poster-sheet"></div>
+      </div>
     </div>
   </div>
 

@@ -83,7 +83,8 @@
     activeThreadItemId: null,
     activeThreadId: null,
     activeThreadRoleOverride: null, // null | 'claimant' | 'poster'
-    activeReturnItemId: null
+    activeReturnItemId: null,
+    activePosterItemId: null
   };
 
   // =========================================================================
@@ -167,6 +168,12 @@
     // Return Modal
     modalReturn: document.getElementById('modal-return'),
     returnModalBody: document.getElementById('return-modal-body'),
+
+    // Poster Modal
+    modalPoster: document.getElementById('modal-poster'),
+    posterSheet: document.getElementById('poster-sheet'),
+    btnPrintPoster: document.getElementById('btn-print-poster'),
+    btnCopyPosterLink: document.getElementById('btn-copy-poster-link'),
 
     // Claims Drawer
     drawerClaims: document.getElementById('drawer-claims'),
@@ -402,48 +409,48 @@
     switch (category) {
       case 'Bottles & Lunchboxes':
         return `<svg width="36" height="36" viewBox="0 0 24 24" fill="none">
-          <rect x="9.5" y="2" width="5" height="3" rx="1" fill="#050608" stroke="#93c5fd" stroke-width="1.2"></rect>
-          <path d="M8.5 6.5a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2l1.2 2.2v11a2.3 2.3 0 0 1-2.3 2.3H9.6a2.3 2.3 0 0 1-2.3-2.3v-11l1.2-2.2z" fill="#2563eb"></path>
-          <rect x="7.3" y="11" width="9.4" height="5" fill="#facc15"></rect>
+          <rect x="9.5" y="2" width="5" height="3" rx="1" fill="#0a6b5c"></rect>
+          <path d="M8.5 6.5a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2l1.2 2.2v11a2.3 2.3 0 0 1-2.3 2.3H9.6a2.3 2.3 0 0 1-2.3-2.3v-11l1.2-2.2z" fill="#0fa971"></path>
+          <rect x="7.3" y="11" width="9.4" height="5" fill="#f59e0b"></rect>
           <path d="M9.5 8.2h5" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round"></path>
         </svg>`;
       case 'ID Cards & Wallets':
         return `<svg width="36" height="36" viewBox="0 0 24 24" fill="none">
-          <rect x="2" y="4.5" width="20" height="15" rx="2.5" fill="#1d4ed8"></rect>
-          <rect x="4" y="7" width="16" height="2.2" rx="1" fill="#facc15"></rect>
-          <circle cx="7.8" cy="14" r="2.2" fill="#22c55e"></circle>
+          <rect x="2" y="4.5" width="20" height="15" rx="2.5" fill="#0a6b5c"></rect>
+          <rect x="4" y="7" width="16" height="2.2" rx="1" fill="#f59e0b"></rect>
+          <circle cx="7.8" cy="14" r="2.2" fill="#10b981"></circle>
           <path d="M12.2 12.6h6.5M12.2 15.6h4.5" stroke="#ffffff" stroke-width="2" stroke-linecap="round"></path>
         </svg>`;
       case 'Electronics & Calculators':
         return `<svg width="36" height="36" viewBox="0 0 24 24" fill="none">
-          <rect x="4" y="2" width="16" height="20" rx="2.5" fill="#1d4ed8"></rect>
-          <rect x="6.5" y="4.5" width="11" height="4.5" rx="1" fill="#22c55e"></rect>
+          <rect x="4" y="2" width="16" height="20" rx="2.5" fill="#0a6b5c"></rect>
+          <rect x="6.5" y="4.5" width="11" height="4.5" rx="1" fill="#10b981"></rect>
           <rect x="6.5" y="11.2" width="3" height="2.6" rx="0.7" fill="#ffffff"></rect>
           <rect x="10.5" y="11.2" width="3" height="2.6" rx="0.7" fill="#ffffff"></rect>
-          <rect x="14.5" y="11.2" width="3" height="2.6" rx="0.7" fill="#facc15"></rect>
+          <rect x="14.5" y="11.2" width="3" height="2.6" rx="0.7" fill="#f59e0b"></rect>
           <rect x="6.5" y="15.4" width="3" height="2.6" rx="0.7" fill="#ffffff"></rect>
           <rect x="10.5" y="15.4" width="3" height="2.6" rx="0.7" fill="#ffffff"></rect>
-          <rect x="14.5" y="15.4" width="3" height="2.6" rx="0.7" fill="#ef4444"></rect>
+          <rect x="14.5" y="15.4" width="3" height="2.6" rx="0.7" fill="#f59e0b"></rect>
         </svg>`;
       case 'Keys':
         return `<svg width="36" height="36" viewBox="0 0 24 24" fill="none">
-          <path d="M10 10.5 19.5 2l2.5 2.5-1.6 1.6-2-2-1.4 1.4 2 2-1.8 1.8-4.2 4.2" stroke="#facc15" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
-          <circle cx="8" cy="16" r="5" fill="#facc15"></circle>
+          <path d="M10 10.5 19.5 2l2.5 2.5-1.6 1.6-2-2-1.4 1.4 2 2-1.8 1.8-4.2 4.2" stroke="#f59e0b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+          <circle cx="8" cy="16" r="5" fill="#f59e0b"></circle>
           <circle cx="7" cy="17" r="1.7" fill="#050608"></circle>
-          <path d="M3.5 12.5 2 8l4.5-1.5" stroke="#ef4444" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path>
+          <path d="M3.5 12.5 2 8l4.5-1.5" stroke="#0fa971" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path>
         </svg>`;
       case 'Books & Stationery':
         return `<svg width="36" height="36" viewBox="0 0 24 24" fill="none">
-          <rect x="4" y="2.5" width="16" height="19" rx="2.2" fill="#16a34a"></rect>
+          <rect x="4" y="2.5" width="16" height="19" rx="2.2" fill="#0fa971"></rect>
           <path d="M4 17.5h16v2.2a1.8 1.8 0 0 1-1.8 1.8H5.8A1.8 1.8 0 0 1 4 19.7v-2.2z" fill="#ffffff"></path>
-          <path d="M14.5 2.5h3v7.5l-1.5-1.3-1.5 1.3V2.5z" fill="#facc15"></path>
+          <path d="M14.5 2.5h3v7.5l-1.5-1.3-1.5 1.3V2.5z" fill="#f59e0b"></path>
           <path d="M7.5 7.5h5M7.5 11h7" stroke="#ffffff" stroke-width="2" stroke-linecap="round"></path>
         </svg>`;
       default:
         return `<svg width="36" height="36" viewBox="0 0 24 24" fill="none">
-          <polygon points="12 2 21 7 12 12 3 7 12 2" fill="#facc15"></polygon>
-          <polygon points="3 7 12 12 12 22 3 17 3 7" fill="#2563eb"></polygon>
-          <polygon points="21 7 12 12 12 22 21 17 21 7" fill="#16a34a"></polygon>
+          <polygon points="12 2 21 7 12 12 3 7 12 2" fill="#f59e0b"></polygon>
+          <polygon points="3 7 12 12 12 22 3 17 3 7" fill="#0fa971"></polygon>
+          <polygon points="21 7 12 12 12 22 21 17 21 7" fill="#0a6b5c"></polygon>
         </svg>`;
     }
   }
@@ -536,9 +543,13 @@
     return colors;
   }
 
+  const LOCATION_STOP_WORDS = new Set([
+    'floor', '1st', '2nd', '3rd', '4th', 'table', 'bench', 'desk', 'side', 'area', 'main'
+  ]);
+
   function locationZoneMatch(locA, locB) {
-    const tokA = tokenize(locA);
-    const tokB = tokenize(locB);
+    const tokA = new Set([...tokenize(locA)].filter((t) => !LOCATION_STOP_WORDS.has(t)));
+    const tokB = new Set([...tokenize(locB)].filter((t) => !LOCATION_STOP_WORDS.has(t)));
     const sharedLoc = [];
     for (const t of tokA) {
       if (tokB.has(t)) sharedLoc.push(t);
@@ -571,17 +582,26 @@
       if (foundAllTokens.has(t)) sharedAll.push(t);
     }
 
-    if (sharedAll.length === 0) {
+    const nonColorShared = sharedAll.filter((t) => !COLOR_WORDS.has(t));
+    if (nonColorShared.length === 0) {
+      return null;
+    }
+
+    const sharedTitleNonColor = sharedTitle.filter((t) => !COLOR_WORDS.has(t));
+    const sameCategory = lostItem.category === foundItem.category;
+
+    // Prevent unrelated cross-category matches unless titles share a core noun
+    if (!sameCategory && sharedTitleNonColor.length === 0) {
       return null;
     }
 
     let score = 0;
     const reasons = [];
 
-    // Title keyword overlap
-    score += Math.min(sharedTitle.length * 18, 42);
-    // General keyword overlap across name + description
-    const extraShared = sharedAll.filter((t) => !sharedTitle.includes(t));
+    // Title keyword overlap (non-color words weighted strongly)
+    score += Math.min(sharedTitleNonColor.length * 18, 42);
+    // General non-color keyword overlap across name + description
+    const extraShared = nonColorShared.filter((t) => !sharedTitleNonColor.includes(t));
     score += Math.min(extraShared.length * 10, 26);
 
     if (sharedAll.length > 0) {
@@ -589,27 +609,25 @@
     }
 
     // Category match
-    const sameCategory = lostItem.category === foundItem.category;
     if (sameCategory) {
       score += 25;
       reasons.push(`Same category (${lostItem.category})`);
     }
 
-    // Color consistency
-    const lostColors = extractColors(lostAllTokens);
-    const foundColors = extractColors(foundAllTokens);
+    // Color consistency (using title colors first, falling back to all colors)
+    const lostTitleColors = extractColors(lostTitleTokens);
+    const foundTitleColors = extractColors(foundTitleTokens);
+    const lostColors = lostTitleColors.size > 0 ? lostTitleColors : extractColors(lostAllTokens);
+    const foundColors = foundTitleColors.size > 0 ? foundTitleColors : extractColors(foundAllTokens);
     const sharedColors = [...lostColors].filter((c) => foundColors.has(c));
     if (sharedColors.length > 0) {
-      score += 12;
+      score += 14;
     } else if (lostColors.size > 0 && foundColors.size > 0) {
-      score -= 15;
+      score -= 25;
     }
 
-    // Location similarity
-    const locSim = locationZoneMatch(
-      `${lostItem.location} ${lostItem.description}`,
-      `${foundItem.location} ${foundItem.description}`
-    );
+    // Location similarity (compare actual location fields)
+    const locSim = locationZoneMatch(lostItem.location, foundItem.location);
     if (locSim.sharedLoc.length > 0) {
       score += Math.min(locSim.sharedLoc.length * 14, 24);
       reasons.push(`Nearby area (${locSim.sharedLoc.join(', ')})`);
@@ -618,7 +636,8 @@
       reasons.push('Nearby campus/colony zone');
     }
 
-    if (score < 45) return null;
+    const minScore = sameCategory ? 48 : 60;
+    if (score < minScore) return null;
 
     return {
       id: `${lostItem.id}__${foundItem.id}`,
@@ -821,7 +840,7 @@
         const matchRowHtml = match
           ? `<div class="card-match-row">
               <span class="card-match-label">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><polygon points="13 2 3 14 11.5 14 10.5 22 21 10 12.5 10 13 2" fill="#facc15"></polygon></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2l2.4 6.2L20.5 10.5l-6.1 2.3L12 19l-2.4-6.2L3.5 10.5l6.1-2.3z" fill="#f59e0b"></path></svg>
                 Possible Match Found!
               </span>
               <button
@@ -871,7 +890,24 @@
               title="Verify with device or 4-digit Poster PIN to mark as returned"
             >
               Mark as Returned
-            </button>`;
+            </button>
+            ${
+              item.type === 'lost'
+                ? `<button
+                    type="button"
+                    class="btn btn-sm btn-poster-card"
+                    data-open-poster="${escapeHtml(item.id)}"
+                    title="Open printable lost item flyer with QR code"
+                  >
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path d="M6 9V3h12v6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"></path>
+                      <rect x="3" y="8" width="18" height="9" rx="2" fill="currentColor"></rect>
+                      <rect x="6" y="13" width="12" height="8" rx="1" fill="#f59e0b"></rect>
+                    </svg>
+                    <span>Print / Share Poster</span>
+                  </button>`
+                : ''
+            }`;
 
         return `
         <article class="item-card ${isReturned ? 'is-returned' : item.type === 'lost' ? 'is-lost' : 'is-found'} ${match ? 'has-match' : ''}">
@@ -890,11 +926,11 @@
 
             <div class="card-meta-list">
               <div class="card-meta-item">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7z" fill="#ef4444"></path><circle cx="12" cy="9" r="2.6" fill="#ffffff"></circle></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7z" fill="#0fa971"></path><circle cx="12" cy="9" r="2.6" fill="#ffffff"></circle></svg>
                 <span>${escapeHtml(item.location)}</span>
               </div>
               <div class="card-meta-item">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#3b82f6"></circle><path d="M12 7v5.2l3.4 2" stroke="#ffffff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#f59e0b"></circle><path d="M12 7v5.2l3.4 2" stroke="#050608" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"></path></svg>
                 <span>${escapeHtml(formatWhen(item.when))}</span>
               </div>
             </div>
@@ -1352,6 +1388,430 @@
   }
 
   // =========================================================================
+  // Pure JS QR Code Generator (ISO/IEC 18004, Byte Mode, EC Level L, V1-V9)
+  // =========================================================================
+  const QR_VERSIONS = [
+    { ver: 1, size: 21, dataBytes: 19, ecPerBlock: 7, blocks: 1, align: [] },
+    { ver: 2, size: 25, dataBytes: 34, ecPerBlock: 10, blocks: 1, align: [6, 18] },
+    { ver: 3, size: 29, dataBytes: 55, ecPerBlock: 15, blocks: 1, align: [6, 22] },
+    { ver: 4, size: 33, dataBytes: 80, ecPerBlock: 20, blocks: 1, align: [6, 26] },
+    { ver: 5, size: 37, dataBytes: 108, ecPerBlock: 26, blocks: 1, align: [6, 30] },
+    { ver: 6, size: 41, dataBytes: 136, ecPerBlock: 18, blocks: 2, align: [6, 34] },
+    { ver: 7, size: 45, dataBytes: 156, ecPerBlock: 20, blocks: 2, align: [6, 22, 38] },
+    { ver: 8, size: 49, dataBytes: 194, ecPerBlock: 24, blocks: 2, align: [6, 24, 42] },
+    { ver: 9, size: 53, dataBytes: 232, ecPerBlock: 30, blocks: 2, align: [6, 26, 46] }
+  ];
+
+  const GF_EXP = new Uint8Array(512);
+  const GF_LOG = new Uint8Array(256);
+  (() => {
+    let x = 1;
+    for (let i = 0; i < 255; i++) {
+      GF_EXP[i] = x;
+      GF_LOG[x] = i;
+      x <<= 1;
+      if (x & 0x100) x ^= 0x11d;
+    }
+    for (let i = 255; i < 512; i++) {
+      GF_EXP[i] = GF_EXP[i - 255];
+    }
+  })();
+
+  function gfMul(a, b) {
+    return a === 0 || b === 0 ? 0 : GF_EXP[GF_LOG[a] + GF_LOG[b]];
+  }
+
+  function rsGeneratorPoly(degree) {
+    let poly = [1];
+    for (let i = 0; i < degree; i++) {
+      const next = new Array(poly.length + 1).fill(0);
+      const factor = GF_EXP[i];
+      for (let j = 0; j < poly.length; j++) {
+        next[j] ^= poly[j];
+        next[j + 1] ^= gfMul(poly[j], factor);
+      }
+      poly = next;
+    }
+    return poly;
+  }
+
+  function rsComputeEc(data, ecCount) {
+    const gen = rsGeneratorPoly(ecCount);
+    const buf = new Uint8Array(data.length + ecCount);
+    buf.set(data, 0);
+    for (let i = 0; i < data.length; i++) {
+      const coef = buf[i];
+      if (coef !== 0) {
+        for (let j = 0; j < gen.length; j++) {
+          buf[i + j] ^= gfMul(gen[j], coef);
+        }
+      }
+    }
+    return Array.from(buf.slice(data.length));
+  }
+
+  function encodeQrFormatBits(mask) {
+    // EC level L = 01 (binary) -> 5-bit data = (1 << 3) | mask
+    const data = (1 << 3) | mask;
+    let d = data << 10;
+    const gen = 0x537;
+    for (let i = 14; i >= 10; i--) {
+      if ((d >> i) & 1) d ^= gen << (i - 10);
+    }
+    return ((data << 10) | d) ^ 0x5412;
+  }
+
+  function encodeQrVersionBits(ver) {
+    let d = ver << 12;
+    const gen = 0x1f25;
+    for (let i = 17; i >= 12; i--) {
+      if ((d >> i) & 1) d ^= gen << (i - 12);
+    }
+    return (ver << 12) | d;
+  }
+
+  function generateQrMatrix(text) {
+    const encoder = new TextEncoder();
+    let bytes = Array.from(encoder.encode(text));
+    if (bytes.length > 230) {
+      bytes = bytes.slice(0, 230);
+    }
+
+    const spec = QR_VERSIONS.find((v) => bytes.length + 2 <= v.dataBytes) || QR_VERSIONS[QR_VERSIONS.length - 1];
+    const n = spec.size;
+
+    // Build bit stream: Byte mode (0100) + 8-bit length + bytes + terminator + pad bytes
+    const bits = [];
+    const pushBits = (val, len) => {
+      for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1);
+    };
+    pushBits(0b0100, 4);
+    pushBits(bytes.length, 8);
+    for (const b of bytes) pushBits(b, 8);
+    const maxDataBits = spec.dataBytes * 8;
+    for (let i = 0; i < 4 && bits.length < maxDataBits; i++) bits.push(0);
+    while (bits.length % 8 !== 0) bits.push(0);
+    const padBytes = [0xec, 0x11];
+    let pIdx = 0;
+    while (bits.length < maxDataBits) {
+      pushBits(padBytes[pIdx % 2], 8);
+      pIdx++;
+    }
+
+    const dataCodewords = [];
+    for (let i = 0; i < bits.length; i += 8) {
+      let byteVal = 0;
+      for (let j = 0; j < 8; j++) byteVal = (byteVal << 1) | bits[i + j];
+      dataCodewords.push(byteVal);
+    }
+
+    // Split into blocks & compute Reed-Solomon EC
+    const blockSize = spec.dataBytes / spec.blocks;
+    const dataBlocks = [];
+    const ecBlocks = [];
+    for (let b = 0; b < spec.blocks; b++) {
+      const slice = dataCodewords.slice(b * blockSize, (b + 1) * blockSize);
+      dataBlocks.push(slice);
+      ecBlocks.push(rsComputeEc(slice, spec.ecPerBlock));
+    }
+
+    const interleaved = [];
+    for (let i = 0; i < blockSize; i++) {
+      for (let b = 0; b < spec.blocks; b++) interleaved.push(dataBlocks[b][i]);
+    }
+    for (let i = 0; i < spec.ecPerBlock; i++) {
+      for (let b = 0; b < spec.blocks; b++) interleaved.push(ecBlocks[b][i]);
+    }
+
+    const finalBits = [];
+    for (const cw of interleaved) {
+      for (let i = 7; i >= 0; i--) finalBits.push((cw >> i) & 1);
+    }
+
+    // Create base module matrix & reserved function mask
+    const makeGrid = () => Array.from({ length: n }, () => new Int8Array(n).fill(-1));
+    const base = makeGrid();
+    const isFunc = Array.from({ length: n }, () => new Uint8Array(n));
+
+    const setFunc = (r, c, val) => {
+      if (r >= 0 && r < n && c >= 0 && c < n) {
+        base[r][c] = val;
+        isFunc[r][c] = 1;
+      }
+    };
+
+    const drawFinder = (r0, c0) => {
+      for (let dr = -1; dr <= 7; dr++) {
+        for (let dc = -1; dc <= 7; dc++) {
+          const r = r0 + dr;
+          const c = c0 + dc;
+          if (r < 0 || r >= n || c < 0 || c >= n) continue;
+          const inOuter = dr === 0 || dr === 6 || dc === 0 || dc === 6;
+          const inInner = dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4;
+          const inFinder = dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6;
+          setFunc(r, c, inFinder && (inOuter || inInner) ? 1 : 0);
+        }
+      }
+    };
+
+    drawFinder(0, 0);
+    drawFinder(0, n - 7);
+    drawFinder(n - 7, 0);
+
+    // Alignment patterns
+    for (const ar of spec.align) {
+      for (const ac of spec.align) {
+        const overlapsFinder =
+          (ar <= 8 && ac <= 8) || (ar <= 8 && ac >= n - 9) || (ar >= n - 9 && ac <= 8);
+        if (overlapsFinder) continue;
+        for (let dr = -2; dr <= 2; dr++) {
+          for (let dc = -2; dc <= 2; dc++) {
+            const onEdge = Math.abs(dr) === 2 || Math.abs(dc) === 2;
+            const atCenter = dr === 0 && dc === 0;
+            setFunc(ar + dr, ac + dc, onEdge || atCenter ? 1 : 0);
+          }
+        }
+      }
+    }
+
+    // Timing patterns
+    for (let i = 8; i < n - 8; i++) {
+      if (!isFunc[6][i]) setFunc(6, i, i % 2 === 0 ? 1 : 0);
+      if (!isFunc[i][6]) setFunc(i, 6, i % 2 === 0 ? 1 : 0);
+    }
+
+    // Dark module & reserve format info slots
+    setFunc(n - 8, 8, 1);
+    for (let i = 0; i < 9; i++) {
+      if (!isFunc[8][i]) setFunc(8, i, 0);
+      if (!isFunc[i][8]) setFunc(i, 8, 0);
+    }
+    for (let i = 0; i < 8; i++) {
+      if (!isFunc[8][n - 1 - i]) setFunc(8, n - 1 - i, 0);
+      if (!isFunc[n - 1 - i][8]) setFunc(n - 1 - i, 8, 0);
+    }
+
+    // Version info for V7+
+    if (spec.ver >= 7) {
+      const vBits = encodeQrVersionBits(spec.ver);
+      for (let i = 0; i < 18; i++) {
+        const bit = (vBits >> i) & 1;
+        const a = Math.floor(i / 3);
+        const b = i % 3;
+        setFunc(a, n - 11 + b, bit);
+        setFunc(n - 11 + b, a, bit);
+      }
+    }
+
+    // Place data bits in zigzag order
+    let bitIdx = 0;
+    let dir = -1;
+    for (let right = n - 1; right >= 1; right -= 2) {
+      if (right === 6) right = 5;
+      for (let step = 0; step < n; step++) {
+        const r = dir === -1 ? n - 1 - step : step;
+        for (let k = 0; k < 2; k++) {
+          const c = right - k;
+          if (!isFunc[r][c]) {
+            base[r][c] = bitIdx < finalBits.length ? finalBits[bitIdx++] : 0;
+          }
+        }
+      }
+      dir = -dir;
+    }
+
+    const maskPredicates = [
+      (r, c) => (r + c) % 2 === 0,
+      (r) => r % 2 === 0,
+      (_, c) => c % 3 === 0,
+      (r, c) => (r + c) % 3 === 0,
+      (r, c) => (Math.floor(r / 2) + Math.floor(c / 3)) % 2 === 0,
+      (r, c) => ((r * c) % 2) + ((r * c) % 3) === 0,
+      (r, c) => (((r * c) % 2) + ((r * c) % 3)) % 2 === 0,
+      (r, c) => (((r + c) % 2) + ((r * c) % 3)) % 2 === 0
+    ];
+
+    const scorePenalty = (mat) => {
+      let penalty = 0;
+      for (let r = 0; r < n; r++) {
+        let runColor = mat[r][0];
+        let runLen = 1;
+        for (let c = 1; c < n; c++) {
+          if (mat[r][c] === runColor) {
+            runLen++;
+          } else {
+            if (runLen >= 5) penalty += 3 + (runLen - 5);
+            runColor = mat[r][c];
+            runLen = 1;
+          }
+        }
+        if (runLen >= 5) penalty += 3 + (runLen - 5);
+      }
+      for (let c = 0; c < n; c++) {
+        let runColor = mat[0][c];
+        let runLen = 1;
+        for (let r = 1; r < n; r++) {
+          if (mat[r][c] === runColor) {
+            runLen++;
+          } else {
+            if (runLen >= 5) penalty += 3 + (runLen - 5);
+            runColor = mat[r][c];
+            runLen = 1;
+          }
+        }
+        if (runLen >= 5) penalty += 3 + (runLen - 5);
+      }
+      for (let r = 0; r < n - 1; r++) {
+        for (let c = 0; c < n - 1; c++) {
+          const sum = mat[r][c] + mat[r][c + 1] + mat[r + 1][c] + mat[r + 1][c + 1];
+          if (sum === 0 || sum === 4) penalty += 3;
+        }
+      }
+      return penalty;
+    };
+
+    let bestMat = null;
+    let bestScore = Infinity;
+
+    for (let m = 0; m < 8; m++) {
+      const candidate = base.map((row) => Int8Array.from(row));
+      const pred = maskPredicates[m];
+      for (let r = 0; r < n; r++) {
+        for (let c = 0; c < n; c++) {
+          if (!isFunc[r][c] && pred(r, c)) {
+            candidate[r][c] ^= 1;
+          }
+        }
+      }
+      const fBits = encodeQrFormatBits(m);
+      for (let i = 0; i < 6; i++) {
+        candidate[8][i] = (fBits >> i) & 1;
+        candidate[n - 1 - i][8] = (fBits >> i) & 1;
+      }
+      candidate[8][7] = (fBits >> 6) & 1;
+      candidate[8][8] = (fBits >> 7) & 1;
+      candidate[7][8] = (fBits >> 8) & 1;
+      candidate[n - 7][8] = (fBits >> 6) & 1;
+      for (let i = 9; i < 15; i++) {
+        candidate[14 - i][8] = (fBits >> i) & 1;
+      }
+      for (let i = 7; i < 15; i++) {
+        candidate[8][n - 15 + i] = (fBits >> i) & 1;
+      }
+
+      const pen = scorePenalty(candidate);
+      if (pen < bestScore) {
+        bestScore = pen;
+        bestMat = candidate;
+      }
+    }
+
+    return bestMat;
+  }
+
+  function generateQrCodeSvg(text) {
+    const matrix = generateQrMatrix(text);
+    const n = matrix.length;
+    const quiet = 4;
+    const total = n + quiet * 2;
+    let paths = '';
+    for (let r = 0; r < n; r++) {
+      for (let c = 0; c < n; c++) {
+        if (matrix[r][c] === 1) {
+          paths += `<rect x="${c + quiet}" y="${r + quiet}" width="1" height="1"/>`;
+        }
+      }
+    }
+    return `<svg class="poster-qr-svg" viewBox="0 0 ${total} ${total}" width="148" height="148" role="img" aria-label="QR code linking to FindBack app">
+      <rect width="${total}" height="${total}" fill="#ffffff"/>
+      <g fill="#0a0a0a">${paths}</g>
+    </svg>`;
+  }
+
+  function getShareableAppUrl() {
+    if (window.location.origin && window.location.origin !== 'null') {
+      return window.location.origin + window.location.pathname;
+    }
+    return window.location.href.split('#')[0].split('?')[0];
+  }
+
+  // =========================================================================
+  // Printable Lost Item Poster Modal
+  // =========================================================================
+  function openPosterModal(itemId) {
+    const item = state.items.find((i) => i.id === itemId);
+    if (!item) return;
+
+    state.activePosterItemId = itemId;
+    const shareUrl = getShareableAppUrl();
+    const qrSvg = generateQrCodeSvg(shareUrl);
+
+    const mediaHtml = item.photoDataUrl
+      ? `<img src="${escapeHtml(item.photoDataUrl)}" alt="${escapeHtml(item.name)}" />`
+      : `<div class="poster-fallback-box">
+          ${getCategoryIconSvg(item.category)}
+          <span>${escapeHtml(item.category)}</span>
+        </div>`;
+
+    dom.posterSheet.innerHTML = `
+      <div class="poster-banner">
+        <div class="poster-banner-badge">LOST ITEM</div>
+        <div class="poster-banner-sub">HAVE YOU SEEN THIS?</div>
+      </div>
+
+      <div class="poster-main">
+        <div class="poster-photo-frame">
+          ${mediaHtml}
+        </div>
+
+        <div class="poster-info">
+          <span class="poster-category-tag">${escapeHtml(item.category)}</span>
+          <h3 class="poster-item-title">${escapeHtml(item.name)}</h3>
+
+          <div class="poster-details-grid">
+            <div class="poster-detail-row">
+              <span class="poster-detail-label">Last Seen Location</span>
+              <span class="poster-detail-value">${escapeHtml(item.location)}</span>
+            </div>
+            <div class="poster-detail-row">
+              <span class="poster-detail-label">Date &amp; Time Lost</span>
+              <span class="poster-detail-value">${escapeHtml(formatWhen(item.when))}</span>
+            </div>
+          </div>
+
+          <div class="poster-description-box">
+            <span class="poster-detail-label">Description</span>
+            <p>${escapeHtml(item.description)}</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="poster-footer-strip">
+        <div class="poster-qr-block" id="poster-qr-wrap">
+          ${qrSvg}
+        </div>
+        <div class="poster-cta-block">
+          <div class="poster-brand-line">
+            <svg width="24" height="24" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <path d="M32 4C18.7 4 8 14.7 8 28c0 16.5 24 32 24 32V4z" fill="#0fa971"></path>
+              <path d="M32 4v56s24-15.5 24-32C56 14.7 45.3 4 32 4z" fill="#0a6b5c"></path>
+              <circle cx="32" cy="27" r="13.5" fill="#ffffff"></circle>
+              <circle cx="32" cy="27" r="12.2" stroke="#f59e0b" stroke-width="4.4"></circle>
+              <path d="M41.2 36.2 52.5 47.5" stroke="#f59e0b" stroke-width="6.4" stroke-linecap="round"></path>
+            </svg>
+            <span><strong>Find</strong><strong style="color:#d97706;">Back</strong> Community Board</span>
+          </div>
+          <p class="poster-cta-headline">Scan the QR code to click <strong>"I Found This"</strong> and message privately.</p>
+          <p class="poster-cta-url">${escapeHtml(shareUrl)}</p>
+          <p class="poster-privacy-note">Privacy-first: No phone number or email required — reply securely in-app.</p>
+        </div>
+      </div>
+    `;
+
+    openModal(dom.modalPoster);
+  }
+
+  // =========================================================================
   // My Claims & Messages Drawer
   // =========================================================================
   function openClaimsDrawer() {
@@ -1430,6 +1890,7 @@
     closeModal(dom.modalCompare);
     closeModal(dom.modalThread);
     closeModal(dom.modalReturn);
+    closeModal(dom.modalPoster);
     closeClaimsDrawer();
   }
 
@@ -1601,6 +2062,12 @@
         return;
       }
 
+      const posterBtn = e.target.closest('[data-open-poster]');
+      if (posterBtn) {
+        openPosterModal(posterBtn.dataset.openPoster);
+        return;
+      }
+
       const drawerCard = e.target.closest('[data-drawer-item]');
       if (drawerCard) {
         const itemId = drawerCard.dataset.drawerItem;
@@ -1700,10 +2167,25 @@
     });
 
     // Backdrop click to close modals/drawer
-    [dom.modalPost, dom.modalCompare, dom.modalThread, dom.modalReturn].forEach((modal) => {
+    [dom.modalPost, dom.modalCompare, dom.modalThread, dom.modalReturn, dom.modalPoster].forEach((modal) => {
       modal.addEventListener('click', (e) => {
         if (e.target === modal) closeModal(modal);
       });
+    });
+
+    // Poster Print & Share buttons
+    dom.btnPrintPoster.addEventListener('click', () => {
+      window.print();
+    });
+
+    dom.btnCopyPosterLink.addEventListener('click', async () => {
+      const shareUrl = getShareableAppUrl();
+      try {
+        await navigator.clipboard.writeText(shareUrl);
+        showToast('App share link copied to clipboard.');
+      } catch {
+        showToast(`Share URL: ${shareUrl}`);
+      }
     });
 
     dom.drawerClaims.addEventListener('click', (e) => {
